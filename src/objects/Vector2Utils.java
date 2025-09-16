@@ -1,42 +1,96 @@
 package objects;
 
+/**
+ * A utility class for vector operations.
+ */
 public class Vector2Utils {
-    public static Vector2 add(Vector2 a, Vector2 b){
-        return new Vector2(a.x+b.x, a.y+b.y);
+    /**
+     * Adds two vectors.
+     *
+     * @param a The first vector.
+     * @param b The second vector.
+     * @return The sum of the two vectors.
+     */
+    public static Vector2 add(Vector2 a, Vector2 b) {
+        return new Vector2(a.x + b.x, a.y + b.y);
     }
 
-    public static Vector2 subtract(Vector2 a, Vector2 b){
-        return new Vector2(a.x-b.x, a.y-b.y);
+    /**
+     * Subtracts one vector from another.
+     *
+     * @param a The vector to subtract from.
+     * @param b The vector to subtract.
+     * @return The difference between the two vectors.
+     */
+    public static Vector2 subtract(Vector2 a, Vector2 b) {
+        return new Vector2(a.x - b.x, a.y - b.y);
     }
 
-    public static Vector2 multiply(Vector2 a, double b){
-        return new Vector2(a.x*b, a.y*b);
+    /**
+     * Multiplies a vector by a scalar.
+     *
+     * @param a The vector.
+     * @param s The scalar.
+     * @return The result of the multiplication.
+     */
+    public static Vector2 multiply(Vector2 a, double s) {
+        return new Vector2(a.x * s, a.y * s);
     }
 
-    public static Vector2 divide(Vector2 a, double b){
-        return new Vector2(a.x/b, a.y/b);
+    /**
+     * Divides a vector by a scalar.
+     *
+     * @param a The vector.
+     * @param s The scalar.
+     * @return The result of the division.
+     */
+    public static Vector2 divide(Vector2 a, double s) {
+        return new Vector2(a.x / s, a.y / s);
     }
 
-    public static double magnitude(Vector2 a){
-        return Math.sqrt(a.x*a.x + a.y*a.y);
+    /**
+     * Calculates the dot product of two vectors.
+     *
+     * @param a The first vector.
+     * @param b The second vector.
+     * @return The dot product.
+     */
+    public static double dotProduct(Vector2 a, Vector2 b) {
+        return a.x * b.x + a.y * b.y;
     }
 
-    public static double dotProduct(Vector2 a, Vector2 b){
-        return a.x*b.x + a.y*b.y;
+    /**
+     * Calculates the magnitude of a vector.
+     *
+     * @param a The vector.
+     * @return The magnitude.
+     */
+    public static double magnitude(Vector2 a) {
+        return Math.sqrt(a.x * a.x + a.y * a.y);
     }
 
-    public static double crossProduct(Vector2 a, Vector2 b){
-        return a.x*b.y - a.y*b.x;
+    /**
+     * Normalizes a vector.
+     *
+     * @param a The vector to normalize.
+     * @return The normalized vector.
+     */
+    public static Vector2 normalize(Vector2 a) {
+        double mag = magnitude(a);
+        if (mag == 0) {
+            return new Vector2(0, 0);
+        }
+        return new Vector2(a.x / mag, a.y / mag);
     }
 
-    public static Vector2 normalize(Vector2 a){
-        double magnitude = magnitude(a);
-        return new Vector2(a.x/magnitude, a.y/magnitude);
+    /**
+     * Calculates the distance between two vectors.
+     *
+     * @param a The first vector.
+     * @param b The second vector.
+     * @return The distance between the two vectors.
+     */
+    public static double distance(Vector2 a, Vector2 b) {
+        return magnitude(subtract(a, b));
     }
-
-    public static double distance(Vector2 a, Vector2 b){
-        return Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2));
-    }
-
-    public static Vector2 round(Vector2 a){ return new Vector2((int)a.x,(int)a.y); }
 }
